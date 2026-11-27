@@ -22,12 +22,12 @@ Or skip the questions:
 
 It copies the files and creates any missing folders. Re-run it after pulling this repo to update an install. If an entry already exists and differs, it asks before replacing it, and backs up the old version to `~/.skills-backup/` first. `--force` replaces without asking.
 
-| App | Skills (project / global) | Agents (project / global) |
-|---|---|---|
-| Claude Code | `.claude/skills/` / `~/.claude/skills/` | `.claude/agents/` / `~/.claude/agents/` |
-| Codex | `.agents/skills/` / `~/.agents/skills/` | none |
-| OpenCode | `.agents/skills/` / `~/.agents/skills/` | `.opencode/agents/` / `~/.config/opencode/agents/` |
+| App         | Skills (project / global)               | Agents (project / global)                          |
+| ----------- | --------------------------------------- | -------------------------------------------------- |
+| Claude Code | `.claude/skills/` / `~/.claude/skills/` | `.claude/agents/` / `~/.claude/agents/`            |
+| Codex       | `.agents/skills/` / `~/.agents/skills/` | none                                               |
+| OpenCode    | `.agents/skills/` / `~/.agents/skills/` | `.opencode/agents/` / `~/.config/opencode/agents/` |
 
 ## Agents
 
-`agents/` holds read-only subagent definitions for `code-explorer`, `code-architect`, and `code-reviewer`, which `feature-dev` hands work to. `docs-writer` uses `code-explorer` for research and fact-checking. The installer adds them alongside their skills. Without them, these workflows fall back to general-purpose subagents that are only told to stay read-only.
+`agents/` holds read-only subagent definitions for `code-explorer`, `code-architect`, `code-reviewer`, and `architecture-scout`. `feature-dev` hands work to the first three. `docs-writer` uses `code-explorer` for research and fact-checking. `architecture-review` (based on Matt Pocock's `improve-codebase-architecture`) uses `architecture-scout` to find shallow modules and `code-architect` to compare alternative interfaces, then hands the chosen design to `feature-dev` if it is installed. The installer adds them alongside their skills. Without them, these workflows fall back to general-purpose subagents that are only told to stay read-only.

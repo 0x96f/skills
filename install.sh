@@ -133,6 +133,17 @@ if is_selected docs-writer && ! is_selected code-explorer; then
   echo "Adding code-explorer (needed by docs-writer)."
 fi
 
+# architecture-review scans with architecture-scout and compares
+# interfaces with code-architect.
+if is_selected architecture-review; then
+  for dep in architecture-scout code-architect; do
+    if ! is_selected "$dep"; then
+      selected+=("$dep")
+      echo "Adding $dep (needed by architecture-review)."
+    fi
+  done
+fi
+
 # ------------------------------------------------------------------ install
 # Asks whether to replace an existing entry. Sets $reply to y or n.
 # Answering "a" replaces this and every later entry without asking again.
