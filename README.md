@@ -31,3 +31,17 @@ It copies the files and creates any missing folders. Re-run it after pulling thi
 ## Agents
 
 `agents/` holds read-only subagent definitions for `code-explorer`, `code-architect`, `code-reviewer`, and `architecture-scout`. `feature-dev` hands work to the first three. `docs-writer` uses `code-explorer` for research and fact-checking. `architecture-review` (based on Matt Pocock's `improve-codebase-architecture`) uses `architecture-scout` to find shallow modules and `code-architect` to compare alternative interfaces, then hands the chosen design to `feature-dev` if it is installed. The installer adds them alongside their skills. Without them, these workflows fall back to general-purpose subagents that are only told to stay read-only.
+
+## Credits
+
+These skills are modified versions of work by:
+
+- **[waybarrios](https://github.com/waybarrios)**, from [opencode-power-pack](https://github.com/waybarrios/opencode-power-pack): `code-architect`, `code-explorer`, `code-reviewer`, `feature-dev`, and `security-review`. The first four derive from Anthropic's [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (Apache-2.0), and `security-review` from Anthropic's [claude-code-security-review](https://github.com/anthropics/claude-code-security-review) (MIT).
+- **[mattpocock](https://github.com/mattpocock)**, from [skills](https://github.com/mattpocock/skills): `architecture-review` and `architecture-scout`, based on `improve-codebase-architecture`.
+- **[aicodeking](https://github.com/aicodeking)**, from [Fable-Cheap](https://github.com/aicodeking/Fable-Cheap): `lean-builds`.
+
+Their licenses are in [`licenses/`](licenses/).
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The skills adapted from others keep their original licenses in [`licenses/`](licenses/).
